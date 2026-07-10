@@ -7,12 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fdf2f8 100%);
+            background: linear-gradient(135deg, #f8f9ff 0%, #eef0ff 50%, #e4e8ff 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -25,19 +24,15 @@
             width: 100%;
             text-align: center;
         }
-        .logo-img {
-            height: 64px;
-            margin-bottom: 8px;
-        }
         h1 {
             font-size: 28px;
             font-weight: 800;
-            color: #0f172a;
+            color: #1d2089;
             margin-bottom: 4px;
         }
         .subtitle {
             font-size: 15px;
-            color: #64748b;
+            color: #4a4d8a;
             margin-bottom: 32px;
         }
         .cards {
@@ -53,8 +48,9 @@
             border-radius: 20px;
             padding: 32px 20px;
             text-decoration: none;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
             box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid transparent;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -62,7 +58,8 @@
         }
         .card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+            box-shadow: 0 12px 32px rgba(29,32,137,0.15);
+            border-color: rgba(29,32,137,0.15);
         }
         .card-icon { font-size: 40px; }
         .card-title {
@@ -81,34 +78,25 @@
             transition: color 0.2s, transform 0.2s;
         }
         .card:hover .card-arrow {
-            color: #3b82f6;
+            color: #1d2089;
             transform: translateX(4px);
         }
-        .qr-section {
-            margin-top: 36px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
+        .logo-footer {
+            margin-top: 40px;
         }
-        .qr-label {
-            font-size: 13px;
-            color: #64748b;
-        }
-        #qrcode img {
-            border-radius: 12px;
-            display: block;
+        .logo-footer img {
+            height: 120px;
         }
         .footer {
-            margin-top: 32px;
+            margin-top: 28px;
             font-size: 12px;
-            color: #94a3b8;
+            color: #1d2089;
+            opacity: 0.6;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <img src="LOGO.png" alt="TYW" class="logo-img">
         <h1>Conecta TYW</h1>
         <p class="subtitle">Selecciona la encuesta que deseas responder</p>
 
@@ -135,20 +123,11 @@
             </a>
         </div>
 
-        <div class="qr-section">
-            <p class="qr-label">Escanea para compartir esta página</p>
-            <div id="qrcode"></div>
+        <div class="logo-footer">
+            <img src="LOGO.png" alt="TYW">
         </div>
 
         <p class="footer">Tus respuestas son anónimas · TYW Manufacturing México</p>
     </div>
-
-    <script>
-        new QRCode(document.getElementById("qrcode"), {
-            text: "https://desarrollotywmx-max.github.io/conecta-tyw/",
-            width: 180,
-            height: 180,
-        });
-    </script>
 </body>
 </html>
